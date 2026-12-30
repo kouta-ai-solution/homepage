@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- サイト名（title / og:site_name / og:title / twitter:title） -->
+  <title>神田倖多｜AI・システムによる業務自動化</title>
+  <meta name="description" content="レガシー産業と人材業界の現場経験を生かし、人が担ってきた作業をAIとシステムに置き換える業務改善を支援します。">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="神田倖多">
+  <meta property="og:title" content="神田倖多｜AI・システムによる業務自動化">
+  <meta property="og:description" content="レガシー産業と人材業界の現場経験を生かし、人が担ってきた作業をAIとシステムに置き換える業務改善を支援します。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="神田倖多｜AI・システムによる業務自動化">
+  <meta name="twitter:description" content="レガシー産業と人材業界の現場経験を生かし、人が担ってきた作業をAIとシステムに置き換える業務改善を支援します。">
+
+  <!--
+    公開URL確定後にhttps://kouta-ai-solution.github.io/homepageを絶対URLへ置き換え、コメントを外す。
+    <link rel="canonical" href="https://kouta-ai-solution.github.io/homepage">
+    <meta property="og:url" content="https://kouta-ai-solution.github.io/homepage">
+    <meta property="og:image" content="https://kouta-ai-solution.github.io/homepage/assets/images/ogp.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="https://kouta-ai-solution.github.io/homepage/assets/images/ogp.png">
+  -->
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="js/main.js?v=20" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-button__icon" aria-hidden="true"></span>
+        <span>メニュー</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="#services">できること</a></li>
+          <li><a href="#works">制作実績</a></li>
+          <li><a href="#about">プロフィール</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <!--
+        背景は「背景色 → ポスター画像（CSS）→ 動画 → 文字の背後の白いぼかし」の順に重なる。
+        js/main.js が assets/hero.mp4 を読み込み、最初は静止させ、スクロールされたら再生する。
+      -->
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" id="hero-video" data-src="assets/hero.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+      </div>
+      <div class="hero__stage">
+        <div class="container">
+          <div class="hero__copy">
+            <h1 class="hero__title" id="hero-title"><span class="phrase">現場の</span><span class="phrase">「当たり前」、</span><br><span class="phrase">AIに</span><span class="phrase">任せてみませんか？</span></h1>
+            <p class="hero__lead">レガシー産業と人材業界で現場を経験し、AIを学んで使いこなせるようになったからこそ分かる、現場のかゆいところ。人が担ってきた作業をAIとシステムに置き換え、便利で速い仕事の形をご提案します。</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#contact">業務の課題を相談する</a>
+              <a class="button button--outline" href="#works">制作実績を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <h2 id="services-title"><span class="phrase">当たり前だった</span><span class="phrase">一人作業を、</span><span class="phrase">システムに</span><span class="phrase">任せる。</span></h2>
+          <p>現場では当たり前とされてきた、担当者一人が抱えてきた作業。システム化することで、生産性の向上につなげます。</p>
+        </div>
+        <ol class="services">
+          <li class="service" data-reveal>
+            <span class="service__number" aria-hidden="true">1</span>
+            <h3>繰り返し作業の自動化</h3>
+            <p>集計、転記、確認など、人が繰り返してきた作業をシステムに任せ、担当者の時間を本来の業務へ戻します。</p>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service__number" aria-hidden="true">2</span>
+            <h3>AIによる下書き・要約</h3>
+            <p>録音の文字起こしや記録の下書きなど、文章づくりの負担をAIが引き受け、人は確認と判断に集中できます。</p>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service__number" aria-hidden="true">3</span>
+            <h3>通知・情報連携</h3>
+            <p>予約変更やメール受信などをきっかけに、必要な情報を関係者へ自動で届け、確認漏れを防ぎます。</p>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service__number" aria-hidden="true">4</span>
+            <h3>数値の見える化</h3>
+            <p>目標と実績をダッシュボードにまとめ、手作業の集計なしに、次の一手が見える状態をつくります。</p>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service__number" aria-hidden="true">5</span>
+            <h3>業務に合わせたツール開発</h3>
+            <p>リスト管理、報告書作成、予約受付など、現場の流れに合わせたアプリやツールを開発します。</p>
+          </li>
+        </ol>
+        <p class="services__note" data-reveal>各サービスの具体的な対応範囲は、お問い合わせ時に確認します。</p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <h2 id="works-title"><span class="phrase">日々の業務から</span><span class="phrase">生まれた、</span><span class="phrase">仕組みの事例。</span></h2>
+          <p>現場で発生する連絡・確認・数値管理の課題に対して、制作した仕組みをご紹介します。</p>
+        </div>
+        <article class="work-feature" data-reveal>
+          <div class="work-feature__media">
+            <video class="work-feature__video" src="assets/works-monitoring-v9.mp4" poster="assets/images/works-monitoring-poster-v12.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="顧客管理・商談記録システムの紹介動画（約47秒・音声あり）"></video>
+          </div>
+          <div class="work-feature__body">
+            <div>
+              <h3>顧客管理・商談記録システム</h3>
+            </div>
+            <div>
+              <p>お客様リストを優先順位別に並び替え、番号タップでそのまま架電。商談・訪問の記録は録音・文字起こしと初期選択で負担を減らし、報告書まで自動作成。期限切れアラート付きで、インサイドセールスにも展開できます。</p>
+            </div>
+          </div>
+        </article>
+        <article class="work-feature" data-reveal>
+          <div class="work-feature__media">
+            <video class="work-feature__video" src="assets/works-survey-v6.mp4" poster="assets/images/works-survey-poster-v6.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="顧客満足度アンケート自動分析システムの紹介動画（約48秒・音声あり）"></video>
+          </div>
+          <div class="work-feature__body">
+            <div>
+              <h3>顧客満足度アンケート自動分析システム</h3>
+            </div>
+            <div>
+              <p>フォームの回答を自動集計し、月ごと・営業所ごと・項目ごとの傾向をダッシュボードで可視化。手作業の集計をなくし、分析まで自動化します。</p>
+            </div>
+          </div>
+        </article>
+        <div class="works-intro" data-reveal>
+          <h3><span class="phrase">対応範囲は、</span><span class="phrase">業界を問いません</span></h3>
+          <p>レガシー産業や人材業界にとどまらず、あらゆる業界・業種で支援が可能です。たとえば、美容サロン向けにはホームページと予約システムを一体化した仕組みを制作しました。</p>
+        </div>
+        <article class="work-feature" data-reveal>
+          <div class="work-feature__media">
+            <video class="work-feature__video" src="assets/works-salon.mp4" poster="assets/images/works-salon-poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="美容サロン向けホームページ兼予約システムの紹介動画（約31秒・音声あり）"></video>
+          </div>
+          <div class="work-feature__body">
+            <div>
+              <h3>美容サロン向けホームページ兼予約システム</h3>
+            </div>
+            <div>
+              <p>紹介ページからオンライン予約まで一体化。空き枠の自動判定、予約番号の発行、照会・キャンセル、管理画面まで実装しています。</p>
+              <a class="button button--outline work-feature__link" href="salon/index.html" target="_blank" rel="noopener" aria-label="サイトを見る：美容サロン向けホームページ兼予約システム（新しいタブで開く）">サイトを見る</a>
+            </div>
+          </div>
+        </article>
+        <!-- 画像を掲載する場合は、機密・個人情報を除去し、掲載許可を確認したものだけを使う -->
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about__head" data-reveal>
+          <h2 id="about-title"><span class="phrase">現場出身だから、</span><span class="phrase">届く改善がある。</span></h2>
+        </div>
+        <img class="about__photo" src="assets/images/profile.webp" alt="神田倖多" width="800" height="1067" loading="lazy" data-reveal>
+        <div class="about__body" data-reveal>
+          <p>レガシー産業である介護業界で、商社として介護用品のレンタル事業を推進した後、人材業界では約30名のチームを率いて採用支援の現場を担いました。どちらの現場でも、当たり前のように一人が抱えてきた作業が数多くありました。</p>
+          <p>個人で有料講座を学び、AIを使いこなせるようになったことで、その作業の多くは置き換えられると確信しました。社内外にとどまらず、より大きなインパクトのある成果物で社会に貢献したい。その思いから独立し、現場の視点でかゆいところに手が届くサービスを届けています。</p>
+          <dl class="about__facts">
+            <div>
+              <dt>氏名</dt>
+              <dd>神田倖多</dd>
+            </div>
+            <div>
+              <dt>対応形態</dt>
+              <dd>オンラインで完結（全国対応）</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__inner" data-reveal>
+          <h2 id="contact-title"><span class="phrase">その業務、</span><span class="phrase">仕組みで</span><span class="phrase">変えられるかも</span><span class="phrase">しれません。</span></h2>
+          <p>繰り返しの作業、確認漏れ、数値管理など、まずは現在の課題をお聞かせください。内容を確認したうえで、対応の可能性をご案内します。</p>
+          <!--
+            送信先は js/main.js 冒頭の CONTACT_FORM_ENDPOINT で設定する。
+            送信ボタンは、JSが動かない環境で誤って送信されないよう、JSが有効にするまで押せない。
+          -->
+          <form class="contact-form" id="contact-form" method="post" aria-labelledby="contact-title">
+            <p class="contact-form__legend"><span class="contact-form__required">*</span> は必須項目です。</p>
+            <div class="contact-form__field">
+              <label for="contact-name">お名前<span class="contact-form__required" aria-hidden="true">*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error" data-required-message="お名前を入力してください。">
+              <p class="contact-form__error" id="contact-name-error" hidden></p>
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-email">メールアドレス<span class="contact-form__required" aria-hidden="true">*</span></label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="contact-email-error" data-required-message="メールアドレスを入力してください。">
+              <p class="contact-form__error" id="contact-email-error" hidden></p>
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-message">お問い合わせ内容<span class="contact-form__required" aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="6" required placeholder="例: 毎月の集計作業を自動化したいです" aria-describedby="contact-message-error" data-required-message="お問い合わせ内容を入力してください。"></textarea>
+              <p class="contact-form__error" id="contact-message-error" hidden></p>
+            </div>
+            <button class="button button--primary contact-form__submit" id="contact-submit" type="submit" disabled>送信する <span aria-hidden="true">→</span></button>
+            <!-- 入力中の内容が消えないよう、新しいタブで開く -->
+            <p class="contact-form__consent">送信により<a href="privacy.html" target="_blank" rel="noopener" aria-label="プライバシーポリシー（新しいタブで開く）">プライバシーポリシー</a>に同意したものとみなします。</p>
+            <p class="contact-form__status"id="contact-status" role="status"></p>
+            <noscript><p>フォームの送信にはJavaScriptを有効にしてください。</p></noscript>
+          </form>
+          <p class="contact__note">ご相談内容によっては、対応できない場合があります。返信目安は通常2営業日以内です。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <ul class="site-footer__links">
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="#top">ページ先頭へ</a></li>
+      </ul>
+      <p class="site-footer__copy"><small>© 2026 神田倖多</small></p>
+    </div>
+  </footer>
+</body>
+</html>
