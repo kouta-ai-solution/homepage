@@ -1,0 +1,607 @@
+/* ---------- 変数 ---------- */
+:root {
+  /* 基調は白とライトグレー。--color-main は文字のアクセント、--color-accent は小さな印だけに使う */
+  --color-bg: #FFFFFF;
+  --color-tint: #F4F5F6;
+  --color-text: #14222D;
+  --color-main: #174E46;
+  --color-accent: #C8ED70;
+  --color-line: #DFE2E5;
+  --color-white: #FFFFFF;
+  --color-text-sub: #4A555D;
+  --color-error: #B3261E; /* フォームの必須印とエラー表示だけに使う */
+
+  --shadow-card: 0 2px 8px rgb(20 34 45 / 0.06);
+  --shadow-card-hover: 0 14px 32px rgb(20 34 45 / 0.16);
+
+  /* ヒーローの文字の背後だけに敷く白いぼかしの濃さ。映像に黒が映っても濃い文字が4.5:1以上になる値（tools/check.py で確認） */
+  --hero-veil: 0.56;
+
+  --container: 1200px;
+  --gutter: 20px;
+  --section-space: 72px;
+  --header-height: 64px;
+  --radius: 6px;
+
+  --focus: var(--color-main);
+  /* ポスター画像を差し替える場合はこのパスを変更する（例: ../assets/images/hero-poster.webp） */
+  --hero-poster: url("../assets/images/hero-poster.svg");
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: clamp(24px, 3.4vw, 48px);
+    --section-space: 120px;
+    --header-height: 76px;
+  }
+}
+
+/* ---------- 基本 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+h2 {
+  font-size: clamp(1.75rem, 1.35rem + 2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* 見出しを文節の途中で折り返さない */
+.phrase { display: inline-block; max-width: 100%; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+main:focus { outline: none; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 10px 16px;
+  background: var(--color-white);
+  color: var(--color-text);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- ボタン ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+}
+.button--primary { background: var(--color-text); color: var(--color-white); }
+.button--primary:hover { background: var(--color-main); }
+.button--outline { border-color: var(--color-text); background: var(--color-white); color: var(--color-text); }
+.button--outline:hover { background: var(--color-line); }
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--color-text-sub);
+  cursor: not-allowed;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: var(--header-height);
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 40px); }
+.site-nav a { font-weight: 600; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.menu-button { display: none; }
+
+/* ヒーロー上（JSが有効で、最上部にいる間）は動画の上に透過で重ねる */
+.js .site-header:not(.is-solid) {
+  --focus: var(--color-text);
+  background: transparent;
+  border-color: transparent;
+}
+
+@media (max-width: 767px) {
+  /* JSなし：メニューは常に表示し、画面を占有しないよう固定を解除 */
+  html:not(.js) .site-header { position: static; }
+  html:not(.js) .site-header__inner { flex-wrap: wrap; padding-block: 8px; }
+
+  .js .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 8px;
+    margin-right: -8px;
+    border: 0;
+    background: none;
+    font-weight: 600;
+  }
+  .menu-button__icon {
+    position: relative;
+    width: 20px;
+    height: 12px;
+    border-block: 2px solid currentColor;
+  }
+  .menu-button[aria-expanded="true"] .menu-button__icon { border-color: transparent; }
+  .menu-button[aria-expanded="true"] .menu-button__icon::before,
+  .menu-button[aria-expanded="true"] .menu-button__icon::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .menu-button[aria-expanded="true"] .menu-button__icon::after { transform: rotate(-45deg); }
+
+  .js .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: 8px var(--gutter) 24px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav ul { display: block; }
+  .js .site-nav li + li { border-top: 1px solid var(--color-line); }
+  .js .site-nav a { display: flex; min-height: 56px; }
+}
+
+/* ---------- ヒーロー ---------- */
+/* 画面より高くし、最初の画面全体と、スクロールし始めた後もしばらく動画で満たす */
+.hero {
+  --focus: var(--color-text);
+  position: relative;
+  isolation: isolate;
+  min-height: 125vh;
+  min-height: 125lvh;
+  background-color: var(--color-tint);
+}
+/* 文字を置く範囲（最初の1画面分） */
+.hero__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 40px) 0 120px;
+  overflow: hidden; /* 白いぼかしが画面幅からはみ出して横スクロールが出るのを防ぐ */
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--hero-poster) center / cover no-repeat;
+}
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  visibility: hidden;
+}
+.hero__video.is-ready { visibility: visible; }
+
+/*
+  暗いオーバーレイは使わない。白いぼかしをヘッダーと文章の背後だけに敷き、ほかは動画をそのまま見せる。
+  文章側は、ぼかしで薄くなる縁が文字にかからないよう、文章の範囲より48px広げる。
+*/
+.hero__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(var(--header-height) + 72px);
+  background: linear-gradient(rgb(255 255 255 / var(--hero-veil)) var(--header-height), rgb(255 255 255 / 0));
+}
+.hero__copy { position: relative; width: fit-content; }
+.hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  z-index: -1;
+  background: rgb(255 255 255 / var(--hero-veil));
+  filter: blur(20px);
+}
+
+.hero__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.hero__label::before { content: ""; width: 28px; height: 3px; background: var(--color-main); }
+.hero__title {
+  font-size: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.hero__lead { max-width: 38em; margin-top: 28px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+
+@media (min-width: 768px) {
+  .hero__lead { font-size: 1.125rem; }
+}
+@media (max-width: 479px) {
+  .hero__actions .button { width: 100%; }
+}
+
+/* ---------- セクション共通 ---------- */
+.section { padding-block: var(--section-space); }
+.section--tint { background: var(--color-tint); }
+/* 各セクションの見出しと、その直下の説明文は右寄せ */
+.section h2,
+.section h2 + p { text-align: right; }
+.section h2 + p { max-width: 42em; margin-left: auto; }
+.section__head { margin-bottom: clamp(40px, 5vw, 64px); }
+.section__head p { margin-top: 20px; }
+
+/* ---------- できること ---------- */
+.services { display: grid; gap: 24px; }
+.service {
+  padding: 28px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+.service__number {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-main);
+  font-weight: 700;
+  line-height: 1;
+}
+.service h3 { margin-top: 20px; }
+.service p { margin-top: 12px; color: var(--color-text-sub); }
+.services__note { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--color-line); }
+
+@media (min-width: 768px) {
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .service { padding: 32px; }
+}
+@media (min-width: 1024px) {
+  .services { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 制作実績 ---------- */
+/* 先頭に大きく見せる動画つきの事例 */
+.work-feature {
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+/* 枠は16:9に固定し、比率の違うポスターや動画も切り取らずに全体を収める */
+.work-feature__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-tint);
+}
+.work-feature__video:focus-visible { outline-offset: -3px; }
+/* 一時停止中と終了後に、動画へ重ねるサムネイル（js/main.js が追加する） */
+.work-feature__media { position: relative; }
+.work-feature__thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-tint);
+}
+.work-feature__thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* 動画にフォーカスが残っている間も、サムネイルに隠れず位置が分かるようにする */
+.work-feature__thumbnail:focus-visible,
+.work-feature__video:focus-visible + .work-feature__thumbnail { outline: 3px solid var(--focus); outline-offset: -3px; }
+.work-feature__body { display: grid; gap: 20px; padding: 28px 24px; }
+.work-feature__body p { max-width: 42em; line-height: 1.9; }
+.work-feature__link { margin-top: 24px; }
+
+/* 事例の途中に入れる小見出し。大きさは h2 とカードの h3 の中間 */
+.works-intro { margin-block: clamp(48px, 6vw, 72px) 32px; }
+.works-intro h3 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); }
+.works-intro p { max-width: 42em; margin-top: 12px; }
+
+@media (min-width: 768px) {
+  .work-feature__body { padding: 32px; }
+}
+@media (min-width: 1024px) {
+  .work-feature__body { grid-template-columns: 5fr 7fr; gap: 48px; padding: 40px; }
+  .work-feature h3 { font-size: 1.5rem; }
+}
+
+.works { display: grid; gap: 24px; }
+.work {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+.flow {
+  margin-block: 20px 24px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--color-tint);
+}
+.flow li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.flow li + li { margin-top: 14px; }
+.flow li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.8em;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-text-sub);
+  border-radius: 50%;
+  background: var(--color-white);
+  transform: translateY(-50%);
+}
+.flow li:last-child::before { background: var(--color-accent); }
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  bottom: calc(-14px - 0.8em);
+  left: 5px;
+  width: 2px;
+  background: var(--color-text-sub);
+  opacity: 0.4;
+}
+.work dl { display: grid; gap: 16px; }
+.work dt { color: var(--color-main); font-size: 0.875rem; font-weight: 700; }
+
+@media (min-width: 768px) {
+  .works { grid-template-columns: repeat(2, 1fr); }
+  .work { padding: 32px; }
+  .work:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  /* 5件を「2件 + 3件」で並べ、空きマスを作らない */
+  .works { grid-template-columns: repeat(6, 1fr); }
+  .work,
+  .work:last-child { grid-column: span 2; }
+  .work:nth-child(-n + 2) { grid-column: span 3; }
+}
+
+/* ---------- プロフィール ---------- */
+/* 狭い画面は「見出し → 写真 → 本文」の縦並び、768px以上は左右半々で、見出しの下に写真（左）と本文（右）を並べる */
+.about { display: grid; gap: 32px; }
+.about__head h2 { text-align: left; } /* このセクションの見出しは左寄せ */
+.about__photo { display: block; justify-self: center; width: 100%; max-width: 280px; border-radius: var(--radius); }
+.about__body p + p { margin-top: 1.5em; }
+.about__facts { margin-top: 40px; border-bottom: 1px solid var(--color-line); }
+.about__facts > div { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 16px; border-top: 1px solid var(--color-line); }
+.about__facts dt { flex: 0 0 8em; color: var(--color-main); font-weight: 700; }
+
+@media (min-width: 768px) {
+  /* 写真と本文を同じ行に置いて上端をそろえる。右列は写真の高さまで伸ばし、氏名・対応形態を下端にそろえる */
+  .about { --about-leading: 1.8; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 32px clamp(40px, 5vw, 64px); }
+  .about__head { grid-column: 1; grid-row: 1; }
+  .about__photo { grid-column: 1; grid-row: 2; justify-self: start; max-width: 420px; }
+  .about__body {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: stretch;
+    margin-top: calc((1 - var(--about-leading)) * 0.5em); /* 1行目の上の行間を打ち消し、文字の上端を写真にそろえる */
+    font-size: clamp(0.9375rem, 1.95vw, 1.125rem); /* 列幅に合わせ、本文の高さを写真に近づける */
+    line-height: var(--about-leading);
+  }
+  .about__body p:last-of-type { margin-bottom: 24px; } /* 氏名・対応形態との最小の間隔 */
+  .about__facts { margin-top: auto; font-size: 1rem; line-height: 1.8; }
+  .about__facts > div { padding-block: 12px; }
+  .about__facts dt { flex-basis: 5em; }
+}
+@media (min-width: 1080px) {
+  .about { --about-leading: 2; }
+  .about__facts > div { padding-block: 20px; }
+}
+
+/* ---------- お問い合わせ ---------- */
+.contact { background: var(--color-tint); }
+.contact__inner h2,
+.contact__inner h2 + p { text-align: left; } /* 締めの文と、その直下の説明文は左寄せ */
+.contact__inner h2 + p { margin-block: 24px 40px; margin-left: 0; }
+.contact__note { max-width: 42em; margin-top: 32px; margin-inline: auto; text-align: center; }
+
+.contact-form {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 28px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+.contact-form__legend { font-size: 0.875rem; }
+.contact-form__field label { display: block; margin-bottom: 8px; font-weight: 700; }
+.contact-form__required { color: var(--color-error); font-weight: 700; }
+label .contact-form__required { margin-left: 4px; }
+/* 文字は16px以上にする（iOSで入力時に画面が拡大されるのを防ぐ） */
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-text-sub);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+  appearance: none;
+}
+.contact-form textarea { min-height: 168px; resize: vertical; }
+.contact-form ::placeholder { color: var(--color-text-sub); opacity: 1; }
+.contact-form [aria-invalid="true"] { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+.contact-form__error { margin-top: 8px; color: var(--color-error); font-size: 0.875rem; font-weight: 600; }
+.contact-form__submit { gap: 8px; width: 100%; border-radius: 999px; }
+.contact-form__consent { font-size: 0.875rem; text-align: right; }
+.contact-form__consent a { text-underline-offset: 4px; }
+.contact-form__status { font-weight: 600; }
+.contact-form__status:empty { margin-top: -24px; } /* 空の間は、gridの余白を打ち消す */
+.contact-form__status.is-error { color: var(--color-error); }
+
+@media (min-width: 768px) {
+  .contact-form { padding: 40px; }
+}
+
+/* ---------- プライバシーポリシー（privacy.html） ---------- */
+.policy { max-width: 720px; margin-inline: auto; padding-block: calc(var(--header-height) + 40px) var(--section-space); }
+.policy h1 { margin-bottom: 20px; font-size: clamp(1.375rem, 1.3rem + 0.4vw, 1.5rem); line-height: 1.5; text-align: right; }
+.policy h2 { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--color-line); font-size: 1.25rem; line-height: 1.5; letter-spacing: 0; }
+.policy h2 + p { margin-top: 12px; }
+.policy p { line-height: 1.9; }
+.policy .policy__date { margin-top: 48px; }
+.policy__back { margin-top: 40px; }
+
+@media (max-width: 767px) {
+  /* このページはJSを使わず、狭い画面ではヘッダーが固定されないため、その分の余白を除く */
+  .policy { padding-top: 32px; }
+}
+
+/* ---------- フッター ---------- */
+.site-footer { padding-block: 48px; border-top: 1px solid var(--color-line); }
+/* 3要素を右端にまとめる。狭い画面では縦並びの右寄せ */
+.site-footer__inner { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
+.site-footer__links { display: flex; flex-direction: column; align-items: flex-end; }
+.site-footer__links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+
+@media (min-width: 768px) {
+  .site-footer__inner { flex-direction: row; justify-content: flex-end; align-items: baseline; gap: 32px; }
+  .site-footer__links { flex-direction: row; align-items: baseline; gap: 32px; }
+}
+
+/* ---------- 動き（動きを減らす設定では一切適用しない） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .site-header { transition: background-color 200ms, color 200ms; }
+  .button { transition: background-color 150ms, color 150ms; }
+
+  .service,
+  .work-feature { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+  /* タッチ操作では、触れた後に浮いたまま残るため適用しない */
+  @media (hover: hover) {
+    .service:hover,
+    .work-feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+  }
+
+  /* js/main.js が画面外の要素にだけ .will-reveal を付け、表示し終えたら外す（ホバーの動きと競合させない） */
+  .will-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 400ms ease-out, transform 400ms ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .will-reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media print {
+  .will-reveal { opacity: 1; transform: none; }
+  .site-header { position: static; }
+}
