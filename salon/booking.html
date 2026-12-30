@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ご予約｜Nail Atelier Lueur</title>
+  <meta name="description" content="Nail Atelier Lueur のご予約ページ。メニュー、スタッフ、日時を選んで予約できます。">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23684D55'/%3E%3Cpath d='M12 26V13a4 7 0 0 1 8 0v13z' fill='%23E8D5D2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-booking">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">Nail Atelier <span>Lueur</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="ナビゲーションを開く"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="index.html#concept">Concept</a></li>
+          <li><a href="index.html#menu">Menu</a></li>
+          <li><a href="index.html#staff">Staff</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="index.html#access">Access</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a class="site-nav__sub" href="lookup.html">予約の確認・キャンセル</a></li>
+          <li><a class="btn site-nav__cta" href="booking.html" aria-current="page">予約する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <h1 class="page__title">ご予約</h1>
+    <p class="demo-note">予約は実際の店舗には送信されません。予約情報はこの端末のブラウザ内にのみ保存され、別の端末・ブラウザとは共有されません。ブラウザのデータを削除すると予約情報も消えます。</p>
+    <noscript><p class="notice notice--error">予約機能のご利用にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
+    <p class="notice notice--error" id="fatal" role="alert" hidden></p>
+
+    <nav class="stepper" aria-label="予約の進み具合">
+      <p class="stepper__now" id="step-now"></p>
+      <ol>
+        <li><button type="button" data-label="メニュー" disabled><span class="stepper__num">1</span><span class="stepper__label">メニュー</span></button></li>
+        <li><button type="button" data-label="スタッフ" disabled><span class="stepper__num">2</span><span class="stepper__label">スタッフ</span></button></li>
+        <li><button type="button" data-label="日時" disabled><span class="stepper__num">3</span><span class="stepper__label">日時</span></button></li>
+        <li><button type="button" data-label="お客様情報" disabled><span class="stepper__num">4</span><span class="stepper__label">お客様情報</span></button></li>
+        <li><button type="button" data-label="確認" disabled><span class="stepper__num">5</span><span class="stepper__label">確認</span></button></li>
+        <li><button type="button" data-label="完了" disabled><span class="stepper__num">6</span><span class="stepper__label">完了</span></button></li>
+      </ol>
+    </nav>
+
+    <form id="booking-form" autocomplete="off" novalidate>
+      <section data-step="1">
+        <h2 id="step1-title" tabindex="-1">メニューを選ぶ</h2>
+        <p class="field-error" id="menu-error" role="alert" hidden></p>
+        <div class="choices" id="menu-choices" role="radiogroup" aria-labelledby="step1-title" aria-describedby="menu-error"></div>
+      </section>
+
+      <section data-step="2" hidden>
+        <h2 id="step2-title" tabindex="-1">スタッフを選ぶ</h2>
+        <div class="choices" id="staff-choices" role="radiogroup" aria-labelledby="step2-title"></div>
+      </section>
+
+      <section data-step="3" hidden>
+        <h2 tabindex="-1">日時を選ぶ</h2>
+        <h3 id="days-title">日付</h3>
+        <div class="days" id="days" role="radiogroup" aria-labelledby="days-title"></div>
+        <div class="field field--date">
+          <label for="date">カレンダーから選ぶ</label>
+          <input type="date" id="date" aria-describedby="slot-message time-error">
+        </div>
+        <h3 id="slots-title">開始時間</h3>
+        <p class="slot-message" id="slot-message" role="status"></p>
+        <p class="field-error" id="time-error" role="alert" hidden></p>
+        <div class="slots" id="slots" role="group" aria-labelledby="slots-title"></div>
+      </section>
+
+      <section data-step="4" hidden>
+        <h2 tabindex="-1">お客様情報を入力する</h2>
+        <p class="demo-note">実際の個人情報は入力しないでください。</p>
+        <div class="field">
+          <label for="name">お名前<span class="tag">必須</span></label>
+          <input type="text" id="name" name="name" required maxlength="50" placeholder="山田 花子" aria-describedby="name-error">
+          <p class="field-error" id="name-error" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="phone">電話番号<span class="tag">必須</span></label>
+          <input type="tel" id="phone" name="phone" inputmode="tel" required maxlength="20" pattern="[0-9\-]+" placeholder="000-0000-0000" aria-describedby="phone-hint phone-error">
+          <p class="field-hint" id="phone-hint">半角数字とハイフンで10〜11桁。予約の確認・キャンセルに使います。</p>
+          <p class="field-error" id="phone-error" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="note">備考<span class="tag tag--optional">任意</span></label>
+          <textarea id="note" name="note" rows="4" maxlength="500" placeholder="ご希望があればご記入ください" aria-describedby="note-hint note-error"></textarea>
+          <p class="field-hint" id="note-hint">500文字以内</p>
+          <p class="field-error" id="note-error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section data-step="5" hidden>
+        <h2 tabindex="-1">内容を確認する</h2>
+        <dl class="info-list info-list--card" id="confirm-list"></dl>
+        <p class="demo-note">確定しても予約は実際には送信されません。</p>
+        <p class="notice notice--error" id="confirm-error" role="alert" hidden></p>
+        <button class="btn btn--outline" type="button" id="reselect" hidden>日時を選び直す</button>
+      </section>
+
+      <section class="done" data-step="6" hidden>
+        <h2 tabindex="-1">予約が完了しました</h2>
+        <div class="ticket">
+          <p>予約番号</p>
+          <p class="ticket__id code" id="done-id"></p>
+        </div>
+        <p>予約番号と入力した電話番号は、照会・キャンセル時に必要です。</p>
+        <dl class="info-list info-list--card" id="done-list"></dl>
+        <p class="demo-note">この予約はブラウザ内に保存されています。実際の予約は受け付けていません。</p>
+        <div class="button-row">
+          <a class="btn" id="done-lookup" href="lookup.html">予約の確認・キャンセルへ</a>
+          <a class="btn btn--text" href="index.html">トップページへ戻る</a>
+        </div>
+      </section>
+
+      <div class="actions" id="actions">
+        <p class="actions__summary" id="summary" hidden></p>
+        <div class="actions__buttons">
+          <button class="btn btn--outline" type="button" id="back" hidden>戻る</button>
+          <button class="btn" type="submit" id="next">次へ進む</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="logo" href="index.html">Nail Atelier <span>Lueur</span></a>
+      <ul>
+        <li><a href="booking.html">予約する</a></li>
+        <li><a href="lookup.html">予約の確認・キャンセル</a></li>
+        <li><a href="admin.html">管理画面</a></li>
+      </ul>
+      <p class="demo-note">予約は実際には送信されません。</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>予約一覧｜Nail Atelier Lueur</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23684D55'/%3E%3Cpath d='M12 26V13a4 7 0 0 1 8 0v13z' fill='%23E8D5D2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">Nail Atelier <span>Lueur</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="ナビゲーションを開く"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="index.html#concept">Concept</a></li>
+          <li><a href="index.html#menu">Menu</a></li>
+          <li><a href="index.html#staff">Staff</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="index.html#access">Access</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a class="site-nav__sub" href="lookup.html">予約の確認・キャンセル</a></li>
+          <li><a class="btn site-nav__cta" href="booking.html">予約する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page page--wide" id="main">
+    <h1 class="page__title">予約一覧</h1>
+    <p class="demo-note">このブラウザに保存された予約だけを表示します（実際の店舗への送信や、別の端末・ブラウザとの共有はありません。ブラウザのデータを削除すると消えます）。実際の個人情報は入力しないでください。</p>
+    <noscript><p class="notice notice--error">管理画面のご利用にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
+    <p class="notice notice--error" id="admin-error" role="alert" hidden></p>
+
+    <div class="filters" role="group" aria-label="絞り込み">
+      <div class="field">
+        <label for="filter-date">予約日</label>
+        <input type="date" id="filter-date">
+      </div>
+      <div class="field">
+        <label for="filter-status">状態</label>
+        <select id="filter-status">
+          <option value="">すべて</option>
+          <option value="confirmed">予約確定</option>
+          <option value="cancelled">キャンセル済み</option>
+        </select>
+      </div>
+      <button class="btn btn--outline" type="button" id="filter-clear">条件をクリア</button>
+    </div>
+
+    <p class="admin-count" id="admin-count" role="status"></p>
+    <p class="notice" id="admin-empty" hidden>表示できる予約はありません。</p>
+    <table class="admin-table" id="admin-table" role="table" aria-label="予約一覧" hidden>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">予約日</th>
+          <th role="columnheader" scope="col">時間</th>
+          <th role="columnheader" scope="col">お名前</th>
+          <th role="columnheader" scope="col">メニュー</th>
+          <th role="columnheader" scope="col">担当</th>
+          <th role="columnheader" scope="col">状態</th>
+          <th role="columnheader" scope="col">予約番号</th>
+        </tr>
+      </thead>
+      <tbody id="admin-rows" role="rowgroup"></tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="logo" href="index.html">Nail Atelier <span>Lueur</span></a>
+      <ul>
+        <li><a href="booking.html">予約する</a></li>
+        <li><a href="lookup.html">予約の確認・キャンセル</a></li>
+        <li><a href="admin.html">管理画面</a></li>
+      </ul>
+      <p class="demo-note">予約は実際には送信されません。</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

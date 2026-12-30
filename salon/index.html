@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nail Atelier Lueur｜ネイルアトリエ リュール</title>
+  <meta name="description" content="日常にそっとなじむ色と、丁寧なケア。Nail Atelier Lueur（ネイルアトリエ リュール）のメニュー、スタッフ、ギャラリーのご案内とご予約。">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23684D55'/%3E%3Cpath d='M12 26V13a4 7 0 0 1 8 0v13z' fill='%23E8D5D2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body class="has-fixed-cta">
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">Nail Atelier <span>Lueur</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="ナビゲーションを開く"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="#concept">Concept</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#staff">Staff</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#access">Access</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="site-nav__sub" href="lookup.html">予約の確認・キャンセル</a></li>
+          <li><a class="btn site-nav__cta" href="booking.html">予約する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    写真への差し替え方
+    .media の中の <span class="art"> を <img src="images/xxx.jpg" alt="写真の内容"> に置き換えるだけで、
+    枠の形・比率に合わせて自動でトリミングされます。スタッフ写真は js/data.js の photo で指定します。
+  -->
+  <main id="main">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__name" lang="en">NAIL ATELIER LUEUR</p>
+        <h1><span>指先に、</span><span>わたしらしい</span><span>余白を。</span></h1>
+        <p class="hero__lead">日常にそっとなじむ色と、丁寧なケア。<br>自分をいたわる時間を、指先から。</p>
+        <div class="button-row">
+          <a class="btn" href="booking.html">メニューを選んで予約する</a>
+          <a class="btn btn--text" href="#menu">メニューを見る</a>
+        </div>
+      </div>
+      <div class="media hero__media">
+        <img src="images/hero.jpg" alt="明るいサロンで、ネイリストがお客様の爪に筆でジェルを塗っている様子">
+      </div>
+    </section>
+
+    <section class="section concept" id="concept">
+      <div class="concept__main">
+        <div class="media concept__media">
+          <span class="art art--concept" aria-hidden="true"></span>
+        </div>
+        <div class="concept__text">
+          <h2>美しさも、<br>心地よさも。</h2>
+          <p>Lueurは、毎日の装いに自然と溶け込むネイルを提案するプライベートサロンです。色やデザインを一緒に選びながら、指先を整える穏やかな時間をお届けします。</p>
+        </div>
+      </div>
+      <ul class="features">
+        <li><h3>丁寧なカウンセリング</h3><p>好みやライフスタイルを伺い、デザインを提案します。</p></li>
+        <li><h3>日常になじむデザイン</h3><p>シンプルな色使いから、季節のアートまで対応します。</p></li>
+        <li><h3>ケアを大切に</h3><p>仕上がりだけでなく、指先を整える時間にも配慮します。</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="menu">
+      <h2 class="heading"><span lang="en">Menu</span><small>メニュー・料金</small></h2>
+      <ul class="menu-list" id="menu-list"></ul>
+      <p class="note">料金はすべて税込です。所要時間には準備・片付けを含みます。オフや追加アートの選択には対応していません。</p>
+    </section>
+
+    <section class="section" id="staff">
+      <h2 class="heading"><span lang="en">Staff</span><small>スタッフ紹介</small></h2>
+      <ul class="staff-list" id="staff-list"></ul>
+      <p class="note">どちらのスタッフもすべてのメニューを担当します。指名料はいただきません。</p>
+    </section>
+
+    <section class="section" id="gallery">
+      <h2 class="heading"><span lang="en">Gallery</span><small>ギャラリー</small></h2>
+      <ul class="gallery">
+        <li>
+          <div class="media"><span class="art art--tips" aria-hidden="true"><span class="nail nail--beige"></span><span class="nail nail--beige"></span><span class="nail nail--beige"></span></span></div>
+          <h3 lang="en">Sheer Beige</h3><p>透け感のあるベージュ</p>
+        </li>
+        <li>
+          <div class="media"><span class="art art--tips" aria-hidden="true"><span class="nail nail--rose"></span><span class="nail nail--rose"></span><span class="nail nail--rose"></span></span></div>
+          <h3 lang="en">Soft Rose</h3><p>淡いローズピンク</p>
+        </li>
+        <li>
+          <div class="media"><span class="art art--tips" aria-hidden="true"><span class="nail nail--milky"></span><span class="nail nail--milky"></span><span class="nail nail--milky"></span></span></div>
+          <h3 lang="en">Milky White</h3><p>ミルキーホワイト</p>
+        </li>
+        <li>
+          <div class="media"><span class="art art--tips" aria-hidden="true"><span class="nail nail--brown"></span><span class="nail nail--brown"></span><span class="nail nail--brown"></span></span></div>
+          <h3 lang="en">Nuance Brown</h3><p>ブラウン系のニュアンス柄</p>
+        </li>
+        <li>
+          <div class="media"><span class="art art--tips" aria-hidden="true"><span class="nail nail--mauve"></span><span class="nail nail--mauve"></span><span class="nail nail--mauve"></span></span></div>
+          <h3 lang="en">Pale Mauve</h3><p>落ち着いたモーヴ</p>
+        </li>
+        <li>
+          <div class="media"><span class="art art--tips" aria-hidden="true"><span class="nail nail--pearl"></span><span class="nail nail--pearl"></span><span class="nail nail--pearl"></span></span></div>
+          <h3 lang="en">Pearl Accent</h3><p>パールをイメージした光沢</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section section--split" id="access">
+      <h2 class="heading"><span lang="en">Access &amp; Hours</span><small>アクセス・営業時間</small></h2>
+      <dl class="info-list">
+        <div><dt>営業時間</dt><dd id="hours-open"></dd></div>
+        <div><dt>定休日</dt><dd id="hours-closed"></dd></div>
+        <div><dt>所在地</dt><dd>このサイトには掲載していません</dd></div>
+        <div><dt>予約受付</dt><dd><a href="booking.html">予約ページ</a>から受け付けています</dd></div>
+      </dl>
+    </section>
+
+    <section class="section section--split" id="faq">
+      <h2 class="heading"><span lang="en">FAQ</span><small>よくある質問</small></h2>
+      <div class="faq">
+        <details>
+          <summary>ネイルが初めてでも予約できますか？</summary>
+          <p>はい。どのメニューもお選びいただけます。</p>
+        </details>
+        <details>
+          <summary>スタッフを指名しなくても予約できますか？</summary>
+          <p>はい。「指名なし」を選択できます。空いているスタッフを自動で割り当てます。</p>
+        </details>
+        <details>
+          <summary>予約を変更したい場合はどうすればよいですか？</summary>
+          <p>一度<a href="lookup.html">予約をキャンセル</a>してから、ご希望の内容で再度ご予約ください。</p>
+        </details>
+        <details>
+          <summary>予約の内容はどこに保存されますか？</summary>
+          <p>ご利用中のブラウザ内にのみ保存され、外部には送信されません。別の端末やブラウザからは確認できず、ブラウザのデータを削除すると予約情報も消えます。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>指先を整える、<br>心地よい時間を。</h2>
+      <p>メニューと空き時間を選んで、そのままご予約いただけます。</p>
+      <div class="button-row">
+        <a class="btn" href="booking.html">予約する</a>
+        <a class="btn btn--text" href="lookup.html">予約の確認・キャンセル</a>
+      </div>
+    </section>
+    <noscript><p class="notice">メニュー・スタッフの表示とご予約には、JavaScriptを有効にしてください。</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="logo" href="index.html">Nail Atelier <span>Lueur</span></a>
+      <ul>
+        <li><a href="booking.html">予約する</a></li>
+        <li><a href="lookup.html">予約の確認・キャンセル</a></li>
+        <li><a href="admin.html">管理画面</a></li>
+      </ul>
+      <p class="demo-note">予約は実際には送信されません。</p>
+    </div>
+  </footer>
+
+  <div class="fixed-cta"><a class="btn" href="booking.html">予約する</a></div>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>
