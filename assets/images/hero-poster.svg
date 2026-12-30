@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#e9ecef"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f7f9fa"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6e9ec"/><stop offset="1" stop-color="#d9dde1"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="worker">
+      <circle cx="0" cy="-180" r="42"/>
+      <path d="M-84 0v-62c0-50 34-80 84-80s84 30 84 80V0z"/>
+    </g>
+    <g id="laptop">
+      <path d="M-78-98H78a8 8 0 0 1 8 8V0H-86v-90a8 8 0 0 1 8-8z" fill="#98a2ab"/>
+      <path d="M-104 0h208v8h-208z" fill="#87929c"/>
+    </g>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall)"/>
+  <g fill="url(#sky)">
+    <path d="M900 120h290v500H900zM1214 120h290v500h-290zM1528 120h392v500h-392z"/>
+  </g>
+  <g fill="#e1e5e9" opacity=".6">
+    <path d="M900 440h90v180h-90zM1010 380h110v240h-110zM1240 470h120v150h-120zM1390 350h90v270h-90zM1560 420h130v200h-130zM1720 330h100v290h-100z"/>
+  </g>
+  <path d="M0 760h1920v320H0z" fill="url(#floor)"/>
+  <path d="M1920 120 1920 760 700 1080 200 1080 900 120z" fill="url(#beam)"/>
+  <g fill="#c9d0d6"><use href="#worker" x="1040" y="700"/><use href="#worker" x="1700" y="700"/></g>
+  <path d="M860 690h1060v22H860z" fill="#fafbfc"/>
+  <use href="#laptop" x="1040" y="690"/><use href="#laptop" x="1700" y="690"/>
+  <g fill="#b4bdc5"><use href="#worker" transform="translate(1370 890) scale(1.35)"/></g>
+  <path d="M1020 880h900v34h-900z" fill="#ffffff"/>
+  <path d="M1060 914h26v166h-26zM1840 914h26v166h-26z" fill="#f4f6f7"/>
+  <use href="#laptop" transform="translate(1370 880) scale(1.35)"/>
+</svg>
